@@ -21,4 +21,8 @@ public class User : BaseAuditableEntity
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
 
     public ICollection<Reaction> Reactions { get; set; } = new List<Reaction>();
+
+    public ICollection<Follow> Followers { get; set; } = new List<Follow>();
+
+    public ICollection<Follow> Following { get; set; } = new List<Follow>();
 }
