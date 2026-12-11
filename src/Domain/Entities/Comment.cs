@@ -2,7 +2,7 @@
 
 public class Comment : BaseAuditableEntity
 {
-    public string Contenu { get; set; } = null!;
+    public string Content { get; set; } = null!;
 
     public int PostId { get; set; }
 
