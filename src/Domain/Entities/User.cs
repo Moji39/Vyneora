@@ -15,7 +15,10 @@ public class User : BaseAuditableEntity
     public string? Bio { get; set; }
 
     public bool IsActive { get; set; } = true;
+
     public ICollection<Post> Posts { get; set; } = new List<Post>();
 
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
+    public ICollection<Reaction> Reactions { get; set; } = new List<Reaction>();
 }

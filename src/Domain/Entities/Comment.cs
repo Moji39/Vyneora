@@ -11,9 +11,12 @@ public class Comment : BaseAuditableEntity
     public int UserId { get; set; }
 
     public User User { get; set; } = null!;
+
     public int? ParentCommentId { get; set; }
 
     public Comment? ParentComment { get; set; }
 
     public ICollection<Comment> Replies { get; set; } = new List<Comment>();
+
+    public ICollection<Reaction> Reactions { get; set; } = new List<Reaction>();
 }

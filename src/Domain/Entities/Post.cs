@@ -11,4 +11,6 @@ public class Post : BaseAuditableEntity
     public ICollection<PostMedia> Medias { get; set; } = new List<PostMedia>();
 
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
+    public ICollection<Reaction> Reactions { get; set; } = new List<Reaction>();
 }
