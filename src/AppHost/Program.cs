@@ -4,11 +4,14 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 builder.AddAzureContainerAppEnvironment("aca-env");
 
-var databaseServer = builder
-    .AddAzureSqlServer(Services.DatabaseServer)
-    .RunAsContainer(container => 
-        container.WithLifetime(ContainerLifetime.Persistent))
-    .AddDatabase(Services.Database);
+//var databaseServer = builder
+//    .AddAzureSqlServer(Services.DatabaseServer)
+//    .RunAsContainer(container => container
+//        .WithDataVolume()
+//        .WithLifetime(ContainerLifetime.Persistent))
+//    .AddDatabase(Services.Database);
+
+var databaseServer = builder.AddConnectionString(Services.Database);
 
 var web = builder.AddProject<Projects.Web>(Services.WebApi)
     .WithReference(databaseServer)
